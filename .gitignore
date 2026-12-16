@@ -1,15 +1,21 @@
-backend/go.mod
-backend/go.sum
-backend/auth.go
-backend/db.go
+# Secrets
+.env
+.env.*
+!.env.example
 
-frontend/.next
-frontend/node_modules
-frontend/eslint.config.mjs
-frontend/next-env.d.ts
-frontend/next.config.ts
-frontend/package-lock.json
-frontend/package.json
-frontend/tsconfig.json
+# Local data (may contain personal information)
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+
+# Build artifacts
+backend/travelmap-backend
+frontend/.next/
+frontend/out/
+frontend/node_modules/
 frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
 
+# OS / editor
+.DS_Store
