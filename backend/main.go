@@ -20,7 +20,7 @@ func main() {
 	origin := getenv("FRONTEND_ORIGIN", "http://localhost:3000")
 	secret := os.Getenv("JWT_SECRET")
 	if len(secret) < 32 {
-		log.Fatal("JWT_SECRET must be set to at least 32 bytes (e.g. `openssl rand -base64 48`)")
+		log.Fatal("JWT_SECRET must be set to at least 32 bytes (e.g. `openssl rand -hex 32`)")
 	}
 	uploadDir := getenv("UPLOAD_DIR", "./uploads")
 
