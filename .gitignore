@@ -1,1 +1,15 @@
-backend/uploads/
+backend/go.mod
+backend/go.sum
+backend/auth.go
+backend/db.go
+
+frontend/.next
+frontend/node_modules
+frontend/eslint.config.mjs
+frontend/next-env.d.ts
+frontend/next.config.ts
+frontend/package-lock.json
+frontend/package.json
+frontend/tsconfig.json
+frontend/tsconfig.tsbuildinfo
+
