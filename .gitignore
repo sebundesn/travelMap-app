@@ -13,3 +13,10 @@ frontend/package.json
 frontend/tsconfig.json
 frontend/tsconfig.tsbuildinfo
 
+
+# Terraform (.terraform.lock.hcl はコミットする)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
