@@ -19,3 +19,11 @@ frontend/next-env.d.ts
 
 # OS / editor
 .DS_Store
+
+# Terraform (the provider lock file .terraform.lock.hcl is committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl

@@ -60,7 +60,8 @@ jobs:
 
   image:
     needs: [backend, frontend]
-    runs-on: ubuntu-latest
+    # The server is Graviton (arm64), so images are built natively on an arm64 runner.
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
       packages: write
