@@ -90,8 +90,8 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 
 	var u User
 	err := s.db.QueryRow(
-		`SELECT id, email, name, handle, avatar_url, bio, password_hash FROM users WHERE email = $1`, req.Email,
-	).Scan(&u.ID, &u.Email, &u.Name, &u.Handle, &u.AvatarURL, &u.Bio, &u.PasswordHash)
+		`SELECT id, email, name, handle, avatar_url, bio, rank_public, created_at, password_hash FROM users WHERE email = $1`, req.Email,
+	).Scan(&u.ID, &u.Email, &u.Name, &u.Handle, &u.AvatarURL, &u.Bio, &u.RankPublic, &u.CreatedAt, &u.PasswordHash)
 	if err == sql.ErrNoRows || (err == nil && !checkPassword(u.PasswordHash, req.Password)) {
 		writeError(w, http.StatusUnauthorized, "invalid email or password")
 		return
