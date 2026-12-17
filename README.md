@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# travelMap
 
-## Getting Started
+訪れた場所を地図に記録する旅の記録アプリです。場所ごとに写真・短い動画のアルバム、訪問統計、フレンドとランキングの機能があります。
 
-First, run the development server:
+## 構成
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| ディレクトリ | 内容 |
+| --- | --- |
+| `backend/` | Go（標準 `net/http`）のAPIサーバ。DBは PostgreSQL（pgx）、認証は bcrypt と JWT の HttpOnly Cookie |
+| `frontend/` | Next.js（App Router）。地図は Google Maps（`@vis.gl/react-google-maps`） |
+
+```
+ブラウザ ──> Next.js (:3000) ──fetch──> Go API (:8080) ──> PostgreSQL (:5432)
+                                            └─> ./uploads（写真・動画）
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ローカルでの起動
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+前提：Docker と Docker Compose、make、openssl
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+make up
+```
 
-## Learn More
+http://localhost:3000 を開きます（API は http://localhost:8080）。
 
-To learn more about Next.js, take a look at the following resources:
+- 初回は `deploy/compose/.env` が作られ、`JWT_SECRET` がランダムに設定されます。地図を表示するには、このファイルに Google Maps の API キーを書いて、もう一度 `make up` を実行します
+- テーブルは API の起動時に自動で作成されます
+- `make logs` でログを表示、`make down` で停止、`make clean` で DB と写真のデータも削除します
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Docker を使わずに動かす場合
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+前提：Go 1.26 以降、Node.js 20 以降、PostgreSQL 16 以降
 
-## Deploy on Vercel
+```bash
+# API
+cd backend
+cp .env.example .env   # JWT_SECRET に `openssl rand -hex 32` の出力を設定する（未設定だと起動しない）
+set -a; . ./.env; set +a
+go run .
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# フロントエンド（別のターミナルで）
+cd frontend
+cp .env.example .env.local   # Google Maps の API キーを設定する
+npm ci && npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**テスト**
+
+```bash
+cd backend && go test ./...
+```

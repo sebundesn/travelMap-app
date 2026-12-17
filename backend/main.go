@@ -18,7 +18,10 @@ func main() {
 	dbURL := getenv("DATABASE_URL", "postgres://travelmap:travelmap@localhost:5432/travelmap?sslmode=disable")
 	port := getenv("PORT", "8080")
 	origin := getenv("FRONTEND_ORIGIN", "http://localhost:3000")
-	secret := getenv("JWT_SECRET", "dev-secret-change-me")
+	secret := os.Getenv("JWT_SECRET")
+	if len(secret) < 32 {
+		log.Fatal("JWT_SECRET must be set to at least 32 bytes (e.g. `openssl rand -hex 32`)")
+	}
 	uploadDir := getenv("UPLOAD_DIR", "./uploads")
 
 	db, err := openDB(dbURL)
